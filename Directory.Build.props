@@ -74,7 +74,6 @@
     <PackageReference Include="Microsoft.Testing.Extensions.HangDump" />
     <PackageReference Include="Codebelt.Coverlet.MTP" />
     <PackageReference Include="xunit.v3" />
-    <PackageReference Include="xunit.v3.runner.console" />
     <PackageReference Include="xunit.v3.runner.console">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
