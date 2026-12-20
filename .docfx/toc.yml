@@ -1,2 +1,4 @@
-- name: Codebelt Shared Kernel
+- name: Shared Kernel API
   href: api/Codebelt.SharedKernel.html
+- name: NuGet
+  href: packages
