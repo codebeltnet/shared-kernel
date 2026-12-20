@@ -1,0 +1,144 @@
+{
+  "examples": [
+    {
+      "uid": "Codebelt.SharedKernel.ClockSkew",
+      "exampleId": "Codebelt.SharedKernel.ClockSkew#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "89B7F952AEAF9FDC6CB1B29142851EEBE5B9A68B7F3C90A2685850449763F3C0",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.SharedKernel.CoordinatedUniversalTime",
+      "exampleId": "Codebelt.SharedKernel.CoordinatedUniversalTime#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "9777018EAF8E1F5BD7002809E22027F927D08DAC3A3407A28CF6BF29671502B0",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.SharedKernel.CorrelationId",
+      "exampleId": "Codebelt.SharedKernel.CorrelationId#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "967E8DF7F2BE7400217304348C0410363129DCB67DC7AAE30E6A382E8CCE5201",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.SharedKernel.Security.AccessKey",
+      "exampleId": "Codebelt.SharedKernel.Security.AccessKey#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "1F3A2B9226CC9B64862B5E23701D8BD1E4E957ECCFC62720781AA5F46F6A279F",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.SharedKernel.Security.AccessKeyExtensions",
+      "exampleId": "Codebelt.SharedKernel.Security.AccessKeyExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "F384A2FBCDB55AC9D7096ABEEBFF3FCC1ADA2D8B348985D6C1987E70399943B6",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.SharedKernel.Security.AccessKeyOptions",
+      "exampleId": "Codebelt.SharedKernel.Security.AccessKeyOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "E228D8CE3452D7A138CE3D23C63E5B6F368F2AD436383667F22F9668D909EC34",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.SharedKernel.Security.Secret",
+      "exampleId": "Codebelt.SharedKernel.Security.Secret#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "B77B058AB56CA4A82935DDCE0A06A9171A83AB398819CA4860C4FE1485E97ECD",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.SharedKernel.TimeToLive",
+      "exampleId": "Codebelt.SharedKernel.TimeToLive#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "55AC20887835CC1BF07C6126E1EDAED4932F288203E780F083AB9057C320941B",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.SharedKernel.Token",
+      "exampleId": "Codebelt.SharedKernel.Token#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "8A723FE0366DDC7E9709D4B5CF78E9128F5353FE8A76F4F9D7F6FA4130461E3A",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.SharedKernel.TokenOptions",
+      "exampleId": "Codebelt.SharedKernel.TokenOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "E693489D668E100206A14EEEEF39A74879564B69577B18F61B1BC9A4C34B0EA9",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ]
+      }
+    }
+  ]
+}

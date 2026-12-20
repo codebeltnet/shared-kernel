@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "12ee19de037d7cdc67099f3f",
+      "exampleId": "Codebelt.SharedKernel.Security.AccessKeyOptions#1",
+      "uid": "Codebelt.SharedKernel.Security.AccessKeyOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing Codebelt.SharedKernel.Security;\n\nnamespace KeyIssuanceSample;\n\npublic static class OptionsFactory\n{\n    public static void Main()\n    {\n        var secret = new Secret(\"5f4dcc3b5aa765d61d8327deb882cf99\");\n        var validFrom = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);\n\n        var key = new AccessKey(secret, o => ConfigureHourly(o, validFrom));\n        Console.WriteLine(key.Expires - key.ValidFrom); // 01:00:00\n        Console.WriteLine(key.DesiredTolerance);        // 00:01:00\n\n        try\n        {\n            _ = new AccessKey(secret, o =>\n            {\n                o.ValidFrom = validFrom;\n                o.Expires = validFrom.AddHours(-1);\n            });\n        }\n        catch (ArgumentException)\n        {\n            Console.WriteLine(\"A key cannot expire before it becomes valid.\");\n        }\n    }\n\n    private static void ConfigureHourly(AccessKeyOptions options, DateTime validFrom)\n    {\n        options.ValidFrom = validFrom;\n        options.Expires = validFrom.AddHours(1);\n        options.DesiredTolerance = TimeSpan.FromMinutes(1);\n    }\n}"
+      }
+    },
+    {
+      "id": "2d972e270bc0fad4db374821",
+      "exampleId": "Codebelt.SharedKernel.CorrelationId#1",
+      "uid": "Codebelt.SharedKernel.CorrelationId",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing Codebelt.SharedKernel;\n\nnamespace DistributedTracingSample;\n\npublic static class CorrelationProbe\n{\n    public static void Main()\n    {\n        CorrelationId upstream = Guid.Parse(\"3f2504e0-4f89-11d3-9a0c-0305e82c3301\");\n        var header = new CorrelationId(\"3f2504e04f8911d39a0c0305e82c3301\");\n\n        // A Guid is stored without hyphens, so it matches the value received as an HTTP header.\n        Console.WriteLine(upstream.Value);     // 3f2504e04f8911d39a0c0305e82c3301\n        Console.WriteLine(upstream == header); // True\n    }\n}"
+      }
+    },
+    {
+      "id": "3c42f645898df90b54478ab7",
+      "exampleId": "Codebelt.SharedKernel.Security.AccessKeyExtensions#1",
+      "uid": "Codebelt.SharedKernel.Security.AccessKeyExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing Codebelt.SharedKernel;\nusing Codebelt.SharedKernel.Security;\n\nnamespace KeyVerificationSample;\n\npublic static class Verifier\n{\n    public static void Main()\n    {\n        var validFrom = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);\n        var expires = validFrom.AddHours(1);\n        var key = new AccessKey(new Secret(\"5f4dcc3b5aa765d61d8327deb882cf99\"), o =>\n        {\n            o.ValidFrom = validFrom;\n            o.Expires = expires;\n        });\n\n        // The default tolerance extends the expiration by 30 seconds; it does not move ValidFrom.\n        Console.WriteLine(key.IsValid(validFrom.AddSeconds(-1))); // False\n        Console.WriteLine(key.IsValid(expires.AddSeconds(30)));   // True\n        Console.WriteLine(key.IsValid(expires.AddSeconds(31)));   // False\n    }\n}"
+      }
+    },
+    {
+      "id": "70744da59b0db68616af601c",
+      "exampleId": "Codebelt.SharedKernel.TokenOptions#1",
+      "uid": "Codebelt.SharedKernel.TokenOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing Codebelt.SharedKernel;\n\nnamespace DeveloperEnvironmentSample;\n\npublic static class TestTokenFactory\n{\n    public static void Main()\n    {\n        Token token = CreateDevelopmentToken(\"local-dev-token-0001\");\n\n        Console.WriteLine(token.Value);        // local-dev-token-0001\n        Console.WriteLine(token.Value.Length); // 20\n    }\n\n    public static Token CreateDevelopmentToken(string candidate)\n    {\n        return new Token(candidate, ConfigureDevelopment);\n    }\n\n    private static void ConfigureDevelopment(TokenOptions options)\n    {\n        options.MinimumLength = 16;\n        options.MaximumLength = 64;\n        options.MaximumCharacterFrequency = 0; // Zero disables the character-distribution rule.\n    }\n}"
+      }
+    },
+    {
+      "id": "762b48327a4248c50a8ea66a",
+      "exampleId": "Codebelt.SharedKernel.Security.Secret#1",
+      "uid": "Codebelt.SharedKernel.Security.Secret",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing System.Security.Cryptography;\nusing System.Text;\nusing Codebelt.SharedKernel.Security;\n\nnamespace CryptographySample;\n\npublic static class RequestSigner\n{\n    public static void Main()\n    {\n        var secret = new Secret(\"5f4dcc3b5aa765d61d8327deb882cf99\");\n        byte[] signature = Sign(secret, \"GET /orders/42\");\n\n        Console.WriteLine(secret.ToByteArray().Length);                 // 32\n        Console.WriteLine(Verify(secret, \"GET /orders/42\", signature)); // True\n        Console.WriteLine(Verify(secret, \"GET /orders/43\", signature)); // False\n    }\n\n    private static byte[] Sign(Secret secret, string message)\n    {\n        return HMACSHA256.HashData(secret.ToByteArray(), Encoding.UTF8.GetBytes(message));\n    }\n\n    private static bool Verify(Secret secret, string message, byte[] signature)\n    {\n        return CryptographicOperations.FixedTimeEquals(Sign(secret, message), signature);\n    }\n}"
+      }
+    },
+    {
+      "id": "76558c092b6da3bf961d21e2",
+      "exampleId": "Codebelt.SharedKernel.ClockSkew#1",
+      "uid": "Codebelt.SharedKernel.ClockSkew",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing Codebelt.SharedKernel;\n\nnamespace TokenIssuanceSample;\n\npublic static class ClockTolerance\n{\n    public static void Main()\n    {\n        var issuedAt = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);\n\n        Console.WriteLine(IsWithinTolerance(issuedAt, issuedAt.AddSeconds(20))); // True\n        Console.WriteLine(IsWithinTolerance(issuedAt, issuedAt.AddSeconds(45))); // False\n    }\n\n    public static bool IsWithinTolerance(DateTime issuedAt, DateTime verifiedAt)\n    {\n        ClockSkew allowed = TimeSpan.FromSeconds(30);\n        DateTime issuedAtUtc = new CoordinatedUniversalTime(issuedAt);\n        DateTime verifiedAtUtc = new CoordinatedUniversalTime(verifiedAt);\n        TimeSpan actualSkew = (verifiedAtUtc - issuedAtUtc).Duration();\n\n        // Either clock may be ahead, so compare the absolute drift with the configured tolerance.\n        return actualSkew <= allowed;\n    }\n}"
+      }
+    },
+    {
+      "id": "780cd8437940577bf55cfb41",
+      "exampleId": "Codebelt.SharedKernel.TimeToLive#1",
+      "uid": "Codebelt.SharedKernel.TimeToLive",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing Codebelt.SharedKernel;\n\nnamespace TokenIssuanceSample;\n\npublic static class LifespanPolicy\n{\n    public static void Main()\n    {\n        TimeToLive premium = ChooseLifespan(\"premium\");\n        TimeToLive standard = ChooseLifespan(\"standard\");\n\n        Console.WriteLine(premium);            // 365.00:00:00\n        Console.WriteLine(standard);           // 30.00:00:00\n        Console.WriteLine(premium > standard); // True\n\n        // Implicit conversion to TimeSpan lets the duration flow into existing APIs that expect a span.\n        var issuedAt = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);\n        Console.WriteLine(issuedAt.Add(standard).ToString(\"yyyy-MM-dd\")); // 2026-01-31\n    }\n\n    public static TimeToLive ChooseLifespan(string tier)\n    {\n        return tier == \"premium\"\n            ? TimeToLive.FromDays(365)\n            : TimeToLive.FromDays(30);\n    }\n}"
+      }
+    },
+    {
+      "id": "8d47baeef20bee46e831df95",
+      "exampleId": "Codebelt.SharedKernel.CoordinatedUniversalTime#1",
+      "uid": "Codebelt.SharedKernel.CoordinatedUniversalTime",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing Codebelt.SharedKernel;\n\nnamespace EventPublishingSample;\n\npublic static class EventTimestamps\n{\n    public static void Main()\n    {\n        DateTime latest = GetLatest(\"2026-01-01T12:00:00Z\", \"2026-01-01T14:30:00+02:00\");\n\n        Console.WriteLine(new CoordinatedUniversalTime(latest)); // 2026-01-01T12:30:00.0000000Z\n        Console.WriteLine(latest.Kind);                          // Utc\n    }\n\n    public static DateTime GetLatest(string firstTimestamp, string secondTimestamp)\n    {\n        CoordinatedUniversalTime first = CoordinatedUniversalTime.FromString(firstTimestamp);\n        CoordinatedUniversalTime second = CoordinatedUniversalTime.FromString(secondTimestamp);\n\n        // Both values are guaranteed to be DateTimeKind.Utc and can flow into JSON or storage as DateTime.\n        return first > second ? first : second;\n    }\n}"
+      }
+    },
+    {
+      "id": "bd37fd16de66d7bd2bd0ddcf",
+      "exampleId": "Codebelt.SharedKernel.Security.AccessKey#1",
+      "uid": "Codebelt.SharedKernel.Security.AccessKey",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing Codebelt.SharedKernel;\nusing Codebelt.SharedKernel.Security;\n\nnamespace KeyIssuanceSample;\n\npublic static class KeyIssuer\n{\n    public static void Main()\n    {\n        var secret = new Secret(\"5f4dcc3b5aa765d61d8327deb882cf99\");\n        AccessKey key = AccessKey.Issue(secret, TimeToLive.FromDays(90));\n\n        // All values are observable on the issued AccessKey and can flow into the caller response.\n        Console.WriteLine(key.Secret);                               // 5f4dcc3b5aa765d61d8327deb882cf99\n        Console.WriteLine((key.Expires - key.ValidFrom).TotalDays); // 90\n        Console.WriteLine(key.IsValid());                            // True\n    }\n}"
+      }
+    },
+    {
+      "id": "c5980ab9bba5eff9f42a54cc",
+      "exampleId": "Codebelt.SharedKernel.Token#1",
+      "uid": "Codebelt.SharedKernel.Token",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.SharedKernel@0.6.0"
+        ],
+        "source": "using System;\nusing Codebelt.SharedKernel;\n\nnamespace ApiKeySample;\n\npublic static class TokenProbe\n{\n    public static void Main()\n    {\n        Console.WriteLine(IsAcceptable(\"5f4dcc3b5aa765d61d8327deb882cf99\")); // True\n        Console.WriteLine(IsAcceptable(new string('a', 32)));                // False\n    }\n\n    public static bool IsAcceptable(string candidate)\n    {\n        try\n        {\n            // The default TokenOptions require 32-128 characters and more than four distinct ones.\n            _ = new Token(candidate);\n            return true;\n        }\n        catch (ArgumentException)\n        {\n            return false;\n        }\n    }\n}"
+      }
+    }
+  ]
+}
