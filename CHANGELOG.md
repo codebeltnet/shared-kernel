@@ -4,7 +4,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 For more details, please refer to `PackageReleaseNotes.txt` on a per assembly basis in the `.nuget` folder.
 
-## [0.6.1] - 2026-12-19
+## [0.6.1] - 2026-12-20
 
 This is a patch release that upgrades package dependencies, splits CI into verification, release and deployment workflows, and builds the documentation with the shared DocFX framework-view builder. The public API is unchanged.
 
